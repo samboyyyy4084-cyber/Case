@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Transfer Portal</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#050505;
+color:white;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+width:90%;
+max-width:500px;
+background:#111;
+padding:25px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,255,150,.2);
+}
+
+.hidden{
+display:none;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:#000;
+border:1px solid #333;
+color:white;
+border-radius:8px;
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+.yes{
+background:#00b86b;
+color:white;
+}
+
+.no{
+background:#d43f3f;
+color:white;
+}
+
+.progress{
+width:100%;
+height:10px;
+background:#222;
+margin-top:20px;
+border-radius:20px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#00ff99;
+}
+
+#error{
+margin-top:15px;
+color:red;
+font-weight:bold;
+}
+
+#result{
+margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="loading">
+<h2>SECURE TRANSFER PORTAL</h2>
+<p>Initializing Session...</p>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+</div>
+
+<div class="card hidden" id="passPage">
+<h2>🔒 Secure Access Gateway</h2>
+<p>Authorized Access Required</p>
+
+<input type="password" id="passkey" placeholder="Enter Passkey">
+
+<button class="yes" onclick="checkPass()">Continue</button>
+
+<div id="error"></div>
+</div>
+
+<div class="card hidden" id="mainPage">
+<h2>📁 SAMRAT CASE</h2>
+<p>Ready To Process Request?</p>
+
+<button id="yesBtn" class="yes" onclick="yesAction()">YES</button>
+<button id="noBtn" class="no" onclick="noAction()">NO</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+
+const pass="Paridhi@2511";
+
+let width=0;
+
+let loader=setInterval(()=>{
+
+width+=5;
+document.getElementById("bar").style.width=width+"%";
+
+if(width>=100){
+
+clearInterval(loader);
+
+setTimeout(()=>{
+document.getElementById("loading").classList.add("hidden");
+document.getElementById("passPage").classList.remove("hidden");
+},500);
+
+}
+
+},120);
+
+function checkPass(){
+
+let value=document.getElementById("passkey").value;
+
+if(value===pass){
+
+document.getElementById("passPage").classList.add("hidden");
+document.getElementById("mainPage").classList.remove("hidden");
+
+}else{
+
+document.getElementById("error").innerHTML="❌ Invalid Passkey";
+
+if(navigator.vibrate){
+navigator.vibrate([200,100,200]);
+}
+
+}
+
+}
+
+function yesAction(){
+
+document.getElementById("yesBtn").disabled=true;
+document.getElementById("noBtn").disabled=true;
+
+document.getElementById("result").innerHTML=
+"<h2 style='color:#00ff99;'>✔ Thank You</h2><br><h3>Operation Completed Successfully</h3>";
+
+setTimeout(()=>{
+
+document.body.innerHTML=
+`
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:#050505;
+color:#00ff99;
+font-family:Arial,sans-serif;
+text-align:center;
+">
+
+<div style="font-size:100px;">😊</div>
+
+<h1>Samrat Now End</h1>
+
+</div>
+`;
+
+},3000);
+
+}
+
+function noAction(){
+
+document.getElementById("yesBtn").disabled=true;
+document.getElementById("noBtn").disabled=true;
+
+document.getElementById("result").innerHTML=
+"<h2 style='color:red;'>✖ Operation Cancelled</h2>";
+
+setTimeout(()=>{
+
+document.body.innerHTML=
+`
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#050505;
+color:red;
+font-size:35px;
+font-family:Arial,sans-serif;
+">
+SESSION CLOSED
+</div>
+`;
+
+},2500);
+
+}
+
+</script>
+
+</body>
+  </html>
